@@ -14,10 +14,12 @@ export interface PartnerInstitution {
   ratingCount?: string;
   badge?: string;
   description: string;
+  rewardsTitle?: string;
+  rewards?: string[];
   link: string;
   linkText?: string;
   isExternal?: boolean;
-  type?: "academic" | "legal" | "corporate";
+  type?: "academic" | "legal" | "adventure" | "corporate";
 }
 
 export const partnersData: PartnerInstitution[] = [
@@ -59,5 +61,29 @@ export const partnersData: PartnerInstitution[] = [
     linkText: "Contact Partner",
     isExternal: false,
     type: "legal",
+  },
+  {
+    id: "peak-core-india",
+    name: "Peak Core India",
+    category: "Adventure & Expeditions | Himalayan Treks & Mountaineering",
+    location: "Manali (HP) & Lucknow (UP)",
+    fullAddress: "Kestral Homestay, Aleo, Manali, Himachal Pradesh – 175131",
+    phone: "+91 9120504505",
+    phoneSecondary: "+91 8081184756",
+    email: "peakcoreindia@gmail.com",
+    specialization:
+      "Guided Himalayan Treks, High-Altitude Expeditions & Overland Trips",
+    badge: "Expedition & Rewards Partner",
+    description:
+      "A specialized Himalayan mountaineering, trekking, and expedition company offering guided alpine treks, 5,000m–6,000m peak climbs, and overland trips across Himachal, Ladakh, Spiti, and Nepal—led by IMF/NIM-certified instructors with strict safety protocols and Leave No Trace ethics.",
+    rewardsTitle: "Rewards from Exam Sphere Group",
+    rewards: [
+      "The Class and School Toppers will get a concession on trips of up to 10% – 20% respectively.",
+      "The District and State Toppers have a chance of full sponsorship for one trip by Exam Sphere Group.",
+    ],
+    link: "https://peakcoreindia.com/",
+    linkText: "Visit Peak Core India",
+    isExternal: true,
+    type: "adventure",
   },
 ];

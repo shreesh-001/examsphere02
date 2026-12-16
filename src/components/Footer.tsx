@@ -85,9 +85,18 @@ export default function Footer() {
                 <span className="text-slate-400">Incorporation Date:</span>
                 <span className="text-slate-200 font-medium">19/08/2026</span>
               </div>
-              <div className="flex items-center justify-between py-0.5">
+              <div className="flex items-center justify-between py-0.5 border-b border-navy-800/50">
                 <span className="text-slate-400">Udyam Reg. No.:</span>
                 <span className="text-gold-400 font-mono font-semibold">UDYAM-UP-50-0297898</span>
+              </div>
+              <div className="flex items-center justify-between py-0.5">
+                <span className="text-slate-400">DPIIT Startup No.:</span>
+                <Link
+                  href="/#recognition"
+                  className="text-gold-400 hover:text-gold-300 font-mono font-semibold transition-colors"
+                >
+                  DIPP298938
+                </Link>
               </div>
             </div>
 
@@ -327,6 +336,10 @@ export default function Footer() {
             <span>LLPIN: <strong className="text-slate-300 font-mono">ADB-3886</strong></span>
             <span className="text-slate-600">•</span>
             <span>Udyam: <strong className="text-slate-300 font-mono">UDYAM-UP-50-0297898</strong></span>
+            <span className="text-slate-600">•</span>
+            <Link href="/#recognition" className="hover:text-gold-400 transition-colors">
+              DPIIT: <strong className="text-slate-300 font-mono">DIPP298938</strong>
+            </Link>
             <span className="text-slate-600">•</span>
             <Link href="/contact" className="hover:text-gold-400 transition-colors">
               Privacy Policy

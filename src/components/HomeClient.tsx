@@ -14,6 +14,7 @@ import {
 import SectionHeading from "@/components/SectionHeading";
 import VerticalCard from "@/components/VerticalCard";
 import PartnersSection from "@/components/PartnersSection";
+import StartupRecognitionSection from "@/components/StartupRecognitionSection";
 import { verticalsData } from "@/data/verticalsData";
 
 export default function HomeClient() {
@@ -192,6 +193,9 @@ export default function HomeClient() {
 
       {/* 3. OUR PARTNERS SECTION */}
       <PartnersSection id="partners" />
+
+      {/* 4. STARTUP INDIA RECOGNITION */}
+      <StartupRecognitionSection id="recognition" />
     </div>
   );
 }

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import PartnersSection from "@/components/PartnersSection";
+import StartupRecognitionSection from "@/components/StartupRecognitionSection";
 
 export const metadata: Metadata = {
   title: "About Us | Exam Sphere - Redefining Excellence",
@@ -472,6 +473,9 @@ export default function AboutPage() {
 
       {/* 5. Institutional Partners */}
       <PartnersSection id="partners" />
+
+      {/* 6. Startup India Recognition */}
+      <StartupRecognitionSection id="recognition" />
 
     </div>
   );

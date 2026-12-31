@@ -15,6 +15,7 @@ export interface GalleryEvent {
   category: string;
   summary: string;
   highlights: string[];
+  coverPhoto: GalleryPhoto;
   photos: GalleryPhoto[];
 }
 
@@ -28,11 +29,11 @@ export interface GallerySubsection {
 
 export const gallerySubsections: GallerySubsection[] = [
   {
-    id: "dec-2026-at-glance",
+    id: "december-2026-at-a-glance",
     eyebrow: "Monthly Highlights",
-    title: "Dec 2026 at Glance",
+    title: "December 2026 at a Glance",
     description:
-      "A look back at our December 2026 school Olympiad milestones, assessment sessions, and award recognitions.",
+      "Click an event cover below to view full details and all photographs from our December 2026 milestones.",
     events: [
       {
         id: "smiling-star-gk-olympiad-2026",
@@ -47,6 +48,15 @@ export const gallerySubsections: GallerySubsection[] = [
           "Certificate & Medal Distribution",
           "School Leadership Appreciation",
         ],
+        coverPhoto: {
+          id: "ssms-cover",
+          src: "/images/gallery/smiling-star-gk-olympiad-2026/photo-6.jpg",
+          alt: "Exam Sphere Co-Founder & CEO Ashwani Kumar presenting a token of appreciation at Smiling Star Montessori School",
+          caption:
+            "Exam Sphere Co-Founder & CEO Ashwani Kumar presenting a token of appreciation to school leadership.",
+          tag: "School Partnership",
+          objectPosition: "top",
+        },
         photos: [
           {
             id: "ssms-1",

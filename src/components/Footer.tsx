@@ -192,6 +192,15 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/gallery"
+                  className="hover:text-gold-400 transition-colors flex items-center gap-2"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-gold-400" />
+                  <span>Gallery</span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/verticals"
                   className="hover:text-gold-400 transition-colors flex items-center gap-2"
                 >

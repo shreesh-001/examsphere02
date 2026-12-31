@@ -15,7 +15,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
-import { galleryEvents, GalleryPhoto } from "@/data/galleryData";
+import { gallerySubsections, GalleryPhoto } from "@/data/galleryData";
 
 interface ActiveLightbox {
   photos: GalleryPhoto[];
@@ -84,107 +84,146 @@ export default function GalleryClient() {
         </div>
       </section>
 
-      {/* 2. Gallery Events */}
+      {/* 2. Gallery Subsections */}
       <section className="py-14 lg:py-20 flex-grow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {galleryEvents.map((event) => (
+          {gallerySubsections.map((subsection) => (
             <div
-              key={event.id}
-              id={event.id}
-              className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-lg"
+              key={subsection.id}
+              id={subsection.id}
+              className="scroll-mt-24 space-y-8"
             >
-              {/* Event Header */}
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-slate-200">
-                <div className="max-w-3xl">
-                  <div className="flex flex-wrap items-center gap-2.5 mb-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gold-50 text-gold-700 border border-gold-200">
-                      <Award className="w-3.5 h-3.5 text-gold-600" />
-                      <span>{event.category}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-900 border border-navy-100">
-                      <Calendar className="w-3.5 h-3.5 text-gold-600" />
-                      <span>{event.date}</span>
-                    </span>
+              {/* Subsection Header ("Dec 2026 at Glance") */}
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-gold-400/50">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-2 bg-navy-900 text-gold-300 border border-navy-800">
+                    <Calendar className="w-3.5 h-3.5 text-gold-400" />
+                    <span>{subsection.eyebrow}</span>
                   </div>
-
-                  <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 mb-2">
-                    {event.title}
+                  <h2 className="font-serif text-3xl sm:text-4xl font-bold text-navy-950">
+                    {subsection.title}
                   </h2>
-
-                  <div className="flex items-center gap-2 text-sm sm:text-base font-semibold text-gold-700 mb-3">
-                    <School className="w-4 h-4 text-gold-600 flex-shrink-0" />
-                    <span>{event.schoolName}</span>
-                  </div>
-
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {event.summary}
+                  <p className="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
+                    {subsection.description}
                   </p>
                 </div>
 
-                {/* Event Highlights Pill Stack */}
-                <div className="flex flex-col gap-2 lg:items-end flex-shrink-0">
-                  {event.highlights.map((hl) => (
-                    <div
-                      key={hl}
-                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-navy-900"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-                      <span>{hl}</span>
-                    </div>
-                  ))}
-                </div>
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-navy-900 self-start md:self-auto">
+                  <Camera className="w-4 h-4 text-gold-600" />
+                  <span>
+                    {subsection.events.reduce(
+                      (total, ev) => total + ev.photos.length,
+                      0
+                    )}{" "}
+                    Photos • {subsection.events.length} Event
+                    {subsection.events.length > 1 ? "s" : ""}
+                  </span>
+                </span>
               </div>
 
-              {/* Photo Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {event.photos.map((photo, idx) => (
-                  <button
-                    key={photo.id}
-                    type="button"
-                    onClick={() =>
-                      setLightbox({
-                        photos: event.photos,
-                        index: idx,
-                        eventTitle: event.title,
-                        schoolName: event.schoolName,
-                        date: event.date,
-                      })
-                    }
-                    className="group text-left bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:border-gold-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus:outline-none focus:ring-2 focus:ring-gold-500"
+              {/* Events inside this Subsection */}
+              <div className="space-y-12">
+                {subsection.events.map((event) => (
+                  <div
+                    key={event.id}
+                    id={event.id}
+                    className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-lg"
                   >
-                    <div className="relative w-full aspect-[4/3] bg-navy-950 overflow-hidden">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className={`object-cover ${
-                          photo.objectPosition === "top"
-                            ? "object-top"
-                            : "object-center"
-                        } group-hover:scale-105 transition-transform duration-500`}
-                      />
+                    {/* Event Header */}
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-slate-200">
+                      <div className="max-w-3xl">
+                        <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gold-50 text-gold-700 border border-gold-200">
+                            <Award className="w-3.5 h-3.5 text-gold-600" />
+                            <span>{event.category}</span>
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-900 border border-navy-100">
+                            <Calendar className="w-3.5 h-3.5 text-gold-600" />
+                            <span>{event.date}</span>
+                          </span>
+                        </div>
 
-                      {/* Hover Overlay */}
-                      <div className="absolute inset-0 bg-navy-950/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gold-500 text-navy-950 text-xs font-bold shadow-lg">
-                          <Maximize2 className="w-3.5 h-3.5" />
-                          <span>View Full Photo</span>
-                        </span>
+                        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mb-2">
+                          {event.title}
+                        </h3>
+
+                        <div className="flex items-center gap-2 text-sm sm:text-base font-semibold text-gold-700 mb-3">
+                          <School className="w-4 h-4 text-gold-600 flex-shrink-0" />
+                          <span>{event.schoolName}</span>
+                        </div>
+
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                          {event.summary}
+                        </p>
                       </div>
 
-                      {/* Tag badge */}
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-950/85 backdrop-blur-sm text-gold-300 text-[11px] font-semibold border border-gold-400/30">
-                        {photo.tag}
-                      </span>
+                      {/* Event Highlights Pill Stack */}
+                      <div className="flex flex-col gap-2 lg:items-end flex-shrink-0">
+                        {event.highlights.map((hl) => (
+                          <div
+                            key={hl}
+                            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-navy-900"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                            <span>{hl}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="p-4 flex-grow flex items-center">
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        {photo.caption}
-                      </p>
+                    {/* Photo Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {event.photos.map((photo, idx) => (
+                        <button
+                          key={photo.id}
+                          type="button"
+                          onClick={() =>
+                            setLightbox({
+                              photos: event.photos,
+                              index: idx,
+                              eventTitle: event.title,
+                              schoolName: event.schoolName,
+                              date: event.date,
+                            })
+                          }
+                          className="group text-left bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:border-gold-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus:outline-none focus:ring-2 focus:ring-gold-500"
+                        >
+                          <div className="relative w-full aspect-[4/3] bg-navy-950 overflow-hidden">
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                              className={`object-cover ${
+                                photo.objectPosition === "top"
+                                  ? "object-top"
+                                  : "object-center"
+                              } group-hover:scale-105 transition-transform duration-500`}
+                            />
+
+                            {/* Hover Overlay */}
+                            <div className="absolute inset-0 bg-navy-950/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gold-500 text-navy-950 text-xs font-bold shadow-lg">
+                                <Maximize2 className="w-3.5 h-3.5" />
+                                <span>View Full Photo</span>
+                              </span>
+                            </div>
+
+                            {/* Tag badge */}
+                            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-950/85 backdrop-blur-sm text-gold-300 text-[11px] font-semibold border border-gold-400/30">
+                              {photo.tag}
+                            </span>
+                          </div>
+
+                          <div className="p-4 flex-grow flex items-center">
+                            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                              {photo.caption}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
                     </div>
-                  </button>
+                  </div>
                 ))}
               </div>
             </div>
